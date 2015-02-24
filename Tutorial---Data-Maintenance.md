@@ -1,4 +1,13 @@
-#Tutorial - `cron` class
+#Tutorial - Data Maintenance
+
+Automated data maintenance on SQL servers can be performed using the `cron` class.
+
+The `cron` class will loop over a series of jobs using a schedule.
+
+**Job types**
+- `trades` - ping exchange API and insert data into SQL database
+- `price` - Pull trade history data from SQL, convert to price history, and insert into SQL database
+ 
 
 ###**Create `cron` script**
 
@@ -9,11 +18,11 @@
 
 Use `add_job` to add `trades` api ping or `price` conversion job.
 
-`trade` job will ping exchange for trade history every 2 min (120s) and add to SQL database.
+`trade` job will ping exchange for trade history every 2 min (120s).
 
     >> c.add_job('bitfinex','btcusd','trades',limit=5000,hard_time=120)
 
-`price` job will convert trade history to price history for 'h' and 'min' frequencies and add to SQL database.
+`price` job will convert trade history to price history for 'h' and 'min' frequencies.
 
     >> c.add_job('bitfinex','btcusd','price',freq='h')
     >> c.add_job('bitfinex','btcusd','price',freq='min',hard_time=60)
@@ -26,7 +35,7 @@ For example if you were running a [cron job](http://www.thesitewizard.com/genera
 
 With `log` set to 'yes', the script will output the **schedule** on each loop. 
 
-###**`cron.run()` loop**
+###**cron `schedule`**
 
 For the first run, the script will run each job once and then produce a complete **schedule**.      
 
