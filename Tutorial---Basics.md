@@ -24,6 +24,8 @@ A text file used to access the SQL database and the `sqlite` database be created
     ross@ross:~/edu$ dir
     auth_sql  test
 
+**Note: You must navigate to this location to access the database in the future**
+
 ##Insert or Select data into/from SQL database
 
 Create a `request` object to ping exchange API for trade history and insert (or ignore) in SQL database
