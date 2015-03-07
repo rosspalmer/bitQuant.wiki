@@ -56,7 +56,7 @@ Build a larger library of trades
 
 Create `trades_to_price` object which pull trade data  from SQL and convert to `min` period a OLHCV price history DataFrame
 
-    >> top = bq.trades_to_price('bitfinex','btcusd','min',0)
+    >> top = bq.trades_to_price('bitfinex','btcusd','min')
     >> print top.prc
 
                             open     low    high   close      volume freq  \
