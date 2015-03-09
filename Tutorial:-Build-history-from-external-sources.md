@@ -1,4 +1,4 @@
-# Tutorial - Build price history from external sources
+# Tutorial - Build history from external sources
 
 bitQuant supports several data sources which can be used to build a complete price history.
 - `bchart_csv` loads a CSV file downloaded from BitcoinCharts
