@@ -1,4 +1,4 @@
-#Tutorial - Data Maintenance
+#Tutorial - API Data Maintenance
 
 Automated data maintenance on SQL servers can be performed using the `cron` class.
 
