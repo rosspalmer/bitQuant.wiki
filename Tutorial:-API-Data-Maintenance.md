@@ -2,76 +2,115 @@
 
 Automated data maintenance on SQL servers can be performed using the `cron` class.
 
-The `cron` class will loop over a series of jobs using a schedule.
+The `cron` is meant to be used with a tool to regularly trigger a python script, such as [cronjob](http://www.thesitewizard.com/general/set-cron-job.shtml).
 
-**Job types**
-- `trades` - ping exchange API and insert data into SQL database
-- `price` - Pull trade history data from SQL, convert to price history, and insert into SQL database
- 
+###Job types
+- `tjob` - ping exchange API and insert data into SQL database
+- `pjob` - Pull trade history data from SQL, convert to price history, and insert into SQL database
 
-###**Create `cron` script**
+##Create `cron` script
 
-`cron` class is designed to keep you SQL servers up to date without wasting resources.
+`cron` class is designed to keep your data on SQL servers up to date.
 
     >> import bitquant as bq
     >> c = bq.cron()
 
-Use `add_job` to add `trades` api ping or `price` conversion job.
+Lets say you wanted to 
 
-`trade` job will ping exchange for trade history every 2 min (120s).
+Use `add_tjob` to add **trade** job
 
-    >> c.add_job('bitfinex','btcusd','trades',limit=5000,hard_time=120)
+    >> c.add_tjob('bitfinex','btcusd',limit=1000)
+    >> c.add_tjob('bitstamp','btcusd',limit=500)
+    >> c.add_tjob('coinbase','btcusd',limit=100)
+    
+##Run trade jobs
 
-`price` job will convert trade history to price history for 'h' and 'min' frequencies.
+Setting the optional 'mode' variable will determine how the trade jobs are run.
 
-    >> c.add_job('bitfinex','btcusd','price',freq='h')
-    >> c.add_job('bitfinex','btcusd','price',freq='min',hard_time=60)
+With `log` set to 'yes', the script will output each **job** when it is run.
 
-Run cron class for a given second `interval` (total run time). 
+###Order Mode (Default setting)
 
-For example if you were running a [cron job](http://www.thesitewizard.com/general/set-cron-job.shtml) on a script with a 30 min interval, you would run:
+The default **mode** setting will run trade jobs in sequential order. 
 
-    >> c.run(1800, log='yes')
+Run cron class for a given total run `time` of 5 minutes (300s). 
 
-With `log` set to 'yes', the script will output the **schedule** on each loop. 
+    >> c.run(300, log='yes')
 
-###**cron `schedule`**
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 399, 'exchange': 'coinbase'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 1000, 'vel': 320, 'exchange': 'bitfinex'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 500, 'vel': 123, 'exchange': 'bitstamp'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 399, 'exchange': 'coinbase'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 1000, 'vel': 320, 'exchange': 'bitfinex'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 500, 'vel': 123, 'exchange': 'bitstamp'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 399, 'exchange': 'coinbase'}
 
-For the first run, the script will run each job once and then produce a complete **schedule**.      
+###Ratio Mode
 
-    ----Current Timestamp: 1424756396.25 -------
-    Next job: 59.7510430813 seconds
+Setting **mode** to `ratio` will set the job order depending on the relative trade **velocities(vel)**.
 
-       exchange  symbol     job freq        next hard_time limit since  \
-    2  bitfinex  btcusd   price  min  1424756456        60               
-    0  bitfinex  btcusd  trades       1424756511       120  1000         
-    1  bitfinex  btcusd   price    h  1424757605                         
+The `ratio` variable determines how many loops take place between each job.
 
-- The `next` column displays the UNIX timestamp of then next job.
-- Jobs with a `hard_time` will run every x amount of seconds.
-- `hard_time` must be set for **trades** jobs (_for now_). 
-- If not set for **price** jobs, **schedule** is set for the next available bar depending on `freq`
+For example, `'ratio': 1` is run each loop while `'ratio': 5` would run every five loops.
 
-Between jobs, `time.sleep()` is run to cut off CPU usage.
+Run cron class for a given total run `time` of 5 minutes (300s). 
 
-After each job, `next` is set and the **schedule** is sorted for next loop.
+    >> c.run(300, mode='ratio', log='yes')
 
-###**`start`** feature
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 1000, 'exchange': 'bitfinex'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 500, 'exchange': 'bitstamp'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'exchange': 'coinbase'}
+    {'ratio': 2, 'symbol': 'btcusd', 'limit': 1000, 'vel': 314, 'exchange': 'bitfinex'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 647, 'exchange': 'coinbase'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 647, 'exchange': 'coinbase'}
+    {'ratio': 2, 'symbol': 'btcusd', 'limit': 1000, 'vel': 314, 'exchange': 'bitfinex'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 647, 'exchange': 'coinbase'}
+    {'ratio': 5, 'symbol': 'btcusd', 'limit': 500, 'vel': 119, 'exchange': 'bitstamp'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 647, 'exchange': 'coinbase'}
 
-- `start` determines the start time of the SQL data request for the trade history data.
+Ratios are rebalanced each round and will change over time.
 
-- It is set after each job to minimize the size of the data returned for the `trades_to_price` conversion.
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 2093, 'exchange': 'coinbase'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 2093, 'exchange': 'coinbase'}
+    {'ratio': 7, 'symbol': 'btcusd', 'limit': 1000, 'vel': 309, 'exchange': 'bitfinex'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 2093, 'exchange': 'coinbase'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 2093, 'exchange': 'coinbase'}
+    {'ratio': 16, 'symbol': 'btcusd', 'limit': 500, 'vel': 131, 'exchange': 'bitstamp'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 2093, 'exchange': 'coinbase'}
 
-**_note: this will not output on `cron.run(log='yes')`_**
+##Run price jobs
 
-_Schedule_
+Using the `add_pjob` function you can add trade to **price** conversion jobs at a specific `freq`.   
 
-             start  period    job
-     2  1424756640      60  price
+    >> c.add_pjob('bitfinex','btcusd','2min')
+    >> c.add_pjob('coinbase','btcusd','min')
 
-_Data from trades to price conversion_
+A **price job** is only triggered after the current timestamp is after the `next` timestamp.
 
-                         symbol   timestamp  source  
-    date                                             
-    2015-02-24 05:45:00  btcusd  1424756700  trades  
-    2015-02-24 05:46:00  btcusd  1424756760  trades 
+After a **price job** is triggered, the job is run each loop.
+
+Run cron class for a given total run `time` of 5 minutes (300s). 
+
+    >> c.run(300, mode='ratio', log='yes')
+
+    {'start': 1426487160, 'symbol': 'btcusd', 'next': 1426487520, 'freq': '2min', 'exchange': 'bitfinex'}
+    {'start': 1426487340, 'symbol': 'btcusd', 'next': 1426487520, 'freq': 'min', 'exchange': 'coinbase'}
+    {'ratio': 2, 'symbol': 'btcusd', 'limit': 1000, 'vel': 293, 'exchange': 'bitfinex'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 684, 'exchange': 'coinbase'}
+    {'start': 1426487160, 'symbol': 'btcusd', 'next': 1426487520, 'freq': '2min', 'exchange': 'bitfinex'}
+    {'start': 1426487340, 'symbol': 'btcusd', 'next': 1426487520, 'freq': 'min', 'exchange': 'coinbase'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 684, 'exchange': 'coinbase'}
+    {'start': 1426487160, 'symbol': 'btcusd', 'next': 1426487520, 'freq': '2min', 'exchange': 'bitfinex'}
+
+Once a complete new **price** bar is created, a new `next` value is set and price jobs will wait for a new trigger.
+
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 684, 'exchange': 'coinbase'}
+    {'start': 1426487340, 'symbol': 'btcusd', 'next': 1426487520, 'freq': 'min', 'exchange': 'coinbase'}
+    {'ratio': 3, 'symbol': 'btcusd', 'limit': 1000, 'vel': 292, 'exchange': 'bitfinex'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 748, 'exchange': 'coinbase'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 744, 'exchange': 'coinbase'}
+    {'ratio': 1, 'symbol': 'btcusd', 'limit': 100, 'vel': 744, 'exchange': 'coinbase'}
+    {'ratio': 3, 'symbol': 'btcusd', 'limit': 1000, 'vel': 292, 'exchange': 'bitfinex'}
+    {'start': 1426487400, 'symbol': 'btcusd', 'next': 1426487580, 'freq': 'min', 'exchange': 'coinbase'}
+
+
