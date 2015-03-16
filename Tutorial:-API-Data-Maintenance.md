@@ -49,7 +49,7 @@ Run cron class for a given total run `time` of 5 minutes (300s).
 
 Setting **mode** to `ratio` will set the job order depending on the relative trade **velocities(vel)**, which are defined for each exchange/symbol as the number of new trades in a query per timestamp interval queried (`trades/hour`).
 
-The `ratio` variable for a given trade job `j` is calculated as `max(among trade velocities) / velocity(trade job j)` rounded to the nearest integer, and determines how many loops take place between each job.
+The `ratio` variable for a given trade job `j` is calculated as `max(among trade velocities) / velocity(trade job j)` rounded to the nearest integer, and determines how many loops take place between each ping `j`.
 
 For example, `'ratio': 1` is run each loop while `'ratio': 5` would run every five loops.
 
