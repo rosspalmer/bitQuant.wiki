@@ -47,7 +47,7 @@ Run cron class for a given total run `time` of 5 minutes (300s).
 
 ###Ratio Mode
 
-Setting **mode** to `ratio` will set the job order depending on the relative trade **velocities(vel)**.
+Setting **mode** to `ratio` will set the job order depending on the relative trade **velocities(vel)**, which are defined as the number of new trades in a query per timestamp interval queried (`trades/hour`).
 
 The `ratio` variable determines how many loops take place between each job.
 
