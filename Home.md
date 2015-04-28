@@ -3,7 +3,7 @@
 - [Installation](https://github.com/rosspalmer/bitQuant/wiki/Installation) 
 
 ### API Class
-- [Functions](https://github.com/rosspalmer/bitQuant/wiki/API-Function)
+- [Functions](https://github.com/rosspalmer/bitQuant/wiki/API-Functions)
 - Tutorial
 
 ### SQL Class
