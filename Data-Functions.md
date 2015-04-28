@@ -1,5 +1,3 @@
-# **Data** Functions
-
 ### Embedded `trd` and `prc` DataFrames
 
 Many Data class functions will automatically add trades (**trd**) and price (**prc**) data to internal DataFrames which can be called at any time.
