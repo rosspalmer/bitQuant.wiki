@@ -2,7 +2,7 @@
 
 ### `insert`
 
-    insert(table_name, df)
+    .insert(table_name, df)
 
 Insert (or ignore) data from trade or price DataFrame into SQL database.
 
@@ -11,7 +11,7 @@ Insert (or ignore) data from trade or price DataFrame into SQL database.
 
 ### `select`
 
-    select(table_name, exchange='',  symbol='',
+    .select(table_name, exchange='',  symbol='',
                 start='', end='', freq='')
 
 Select data from SQL database and return as DataFrame
