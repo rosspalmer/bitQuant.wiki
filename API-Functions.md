@@ -1,5 +1,3 @@
-# Functions
-
 ### `add_job`
 
     .add_job(exchange, symbol, mode='trades', limit='',
