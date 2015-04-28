@@ -1,5 +1,3 @@
-# **Installation**
-
 Install bitQuant using source distribution from GitHub.
 
     git clone https://github.com/rosspalmer/bitQuant.git
