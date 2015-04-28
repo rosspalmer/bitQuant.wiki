@@ -7,7 +7,7 @@
 - Tutorial
 
 ### SQL Class
-- Functions
+- [Functions](https://github.com/rosspalmer/bitQuant/wiki/SQL-Functions)
 - Tutorial
 
 ### Data Class
