@@ -1,6 +1,6 @@
 #**bitQuant** Documentation
 
-### - Installation 
+### - [Installation](https://github.com/rosspalmer/bitQuant/wiki/Installation) 
 ### - API Class
 ### - SQL Class
 ### - Data Class
