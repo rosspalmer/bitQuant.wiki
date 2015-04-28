@@ -11,6 +11,6 @@
 - Tutorial
 
 ### Data Class
-- Functions
+- [Functions](https://github.com/rosspalmer/bitQuant/wiki/Data-Functions)
 - Tutorial
 
