@@ -8,8 +8,6 @@ Navigate to the folder location in which you would like to keep your **login tex
 
 Run `setup_sql` command to setup up SQL database and tables.
 
-Currently **sqlite** and **MySQL** databases are supported.
-
     >> import bitquant as bq
     >> bq.setup_sql()
 
