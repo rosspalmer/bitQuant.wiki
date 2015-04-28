@@ -1,8 +1,8 @@
 #**bitQuant** Documentation
 
-## - Installation 
-## - API Class
-## - SQL Class
-## - Data Class
+### - Installation 
+### - API Class
+### - SQL Class
+### - Data Class
 
 
