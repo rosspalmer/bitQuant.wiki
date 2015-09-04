@@ -1,5 +1,3 @@
-#API Class Tutorial
-
 The primary role of the API class is to request data from a Bitcoin exchange API, standardize the format of the data, and return the data as a **pandas** DataFrame. The class also provides additional features like `ping_limit` and `auto_since` which are examined in further detail below.
 
 > Note: You can see a complete script of this tutorial [here](https://github.com/rosspalmer/bitQuant/blob/master/tutorials/api_class.py) and the complete function documentation [here](https://github.com/rosspalmer/bitQuant/wiki/API-Functions)
