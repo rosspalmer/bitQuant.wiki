@@ -4,7 +4,7 @@
 
 ### API Class
 - [Functions](https://github.com/rosspalmer/bitQuant/wiki/API-Functions)
-- Tutorial
+- [Tutorial](https://github.com/rosspalmer/bitQuant/wiki/API-Class-Tutorial)
 
 ### SQL Class
 - [Functions](https://github.com/rosspalmer/bitQuant/wiki/SQL-Functions)
