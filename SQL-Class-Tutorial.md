@@ -1,5 +1,7 @@
 The SQL class is used to interact with a SQL database (SQLite and MySQL are supported but future flavour support will be added). Currently only two flat tables are used, one which stores **trades** history and another which stores OLHCV **price** history at various frequencies.
 
+> Note: The complete script for this tutorial can be found [here](https://github.com/rosspalmer/bitQuant/blob/master/tutorials/sql_class.py)
+
 ##Setup SQL Tables
 
 > Note: You may skip this step if you have already run 'setup_sql()'
